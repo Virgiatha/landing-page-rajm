@@ -10,7 +10,7 @@ export function Contact() {
   const mapsIsLink = /^https?:\/\//.test(contactInfo.mapsUrl);
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-20 bg-mist-50 py-20 md:py-28">
+    <section id="contact" aria-labelledby="contact-heading" tabIndex={-1} className="scroll-mt-20 bg-mist-50 py-20 md:py-28">
       <Container className="reveal">
         <SectionHeading
           id="contact-heading"

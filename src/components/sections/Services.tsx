@@ -1,4 +1,4 @@
-import { Route, Truck, Users, Wrench } from "lucide-react";
+import { Route, Truck, Users } from "lucide-react";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
@@ -8,14 +8,13 @@ const icons = {
   truck: Truck,
   route: Route,
   users: Users,
-  wrench: Wrench,
 };
 
 export function Services() {
   const { services } = site;
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="scroll-mt-20 bg-mist-50 py-20 md:py-28">
+    <section id="services" aria-labelledby="services-heading" tabIndex={-1} className="scroll-mt-20 bg-mist-50 py-20 md:py-28">
       <Container className="reveal">
         <SectionHeading
           id="services-heading"

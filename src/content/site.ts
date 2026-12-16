@@ -4,7 +4,7 @@ export type NavItem = {
 };
 
 export type Service = {
-  icon: "truck" | "route" | "users" | "wrench";
+  icon: "truck" | "route" | "users" ;
   title: string;
   description: string;
 };
@@ -82,7 +82,7 @@ export type SiteContent = {
     eyebrow: string;
     heading: string;
     intro: string;
-    reasons: { icon: "shield" | "clock" | "wrench" | "heart" | "badge"; title: string; description: string }[];
+    reasons: { icon: "shield" | "clock" | "heart" | "badge"; title: string; description: string }[];
     stats: { value: string; label: string }[];
   };
   contactInfo: ContactInfo;
@@ -240,11 +240,6 @@ export const site: SiteContent = {
         icon: "clock",
         title: "Ketepatan Rit",
         description: "Jadwal dan jumlah ritase dijaga agar kebutuhan pengiriman pelanggan terpenuhi.",
-      },
-      {
-        icon: "wrench",
-        title: "Kesiapan Unit",
-        description: "Armada dirawat dan diperiksa agar siap beroperasi dengan risiko ganjalan yang minimal.",
       },
       {
         icon: "heart",

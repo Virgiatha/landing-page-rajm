@@ -8,7 +8,7 @@ export function About() {
   const { about } = site;
 
   return (
-    <section id="about" aria-labelledby="about-heading" className="scroll-mt-20 bg-white py-20 md:py-28">
+    <section id="about" aria-labelledby="about-heading" tabIndex={-1} className="scroll-mt-20 bg-white py-20 md:py-28">
       <Container className="reveal">
         <SectionHeading
           id="about-heading"

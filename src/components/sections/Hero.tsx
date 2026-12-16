@@ -3,11 +3,9 @@ import { site } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { buttonVariants } from "@/components/ui/Button";
 
-const highlightDots = ["bg-accent-500", "bg-brand-300", "bg-emerald-400"];
-
 export function Hero() {
   return (
-    <section id="home" aria-labelledby="hero-heading" className="relative isolate overflow-hidden">
+    <section id="home" aria-labelledby="hero-heading" tabIndex={-1} className="relative isolate overflow-hidden">
       <Image
         src="/hero.jpg"
         alt={site.hero.imageAlt}
@@ -49,9 +47,6 @@ export function Hero() {
               {site.hero.secondaryCta.label}
             </a>
           </div>
-
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
-          </ul>
         </div>
       </Container>
     </section>

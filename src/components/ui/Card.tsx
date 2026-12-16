@@ -11,7 +11,7 @@ export function Card({ as: Tag = "div", className, children }: CardProps) {
   return (
     <Tag
       className={cn(
-        "rounded-card border border-mist-200 bg-white p-6 shadow-soft transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift",
+        "rounded-card border border-mist-200 bg-white p-6 shadow-soft transition-[transform,box-shadow,border-color] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift",
         className,
       )}
     >

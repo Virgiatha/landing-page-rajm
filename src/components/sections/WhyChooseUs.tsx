@@ -1,4 +1,4 @@
-import { BadgeCheck, Clock, HeartHandshake, ShieldCheck, Wrench } from "lucide-react";
+import { BadgeCheck, Clock, HeartHandshake, ShieldCheck } from "lucide-react";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -6,7 +6,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const icons = {
   shield: ShieldCheck,
   clock: Clock,
-  wrench: Wrench,
   heart: HeartHandshake,
   badge: BadgeCheck,
 };
@@ -15,7 +14,7 @@ export function WhyChooseUs() {
   const { whyUs } = site;
 
   return (
-    <section id="why-us" aria-labelledby="why-us-heading" className="scroll-mt-20 bg-brand-700 py-20 md:py-28">
+    <section id="why-us" aria-labelledby="why-us-heading" tabIndex={-1} className="scroll-mt-20 bg-brand-700 py-20 md:py-28">
       <Container className="reveal">
         <SectionHeading
           id="why-us-heading"

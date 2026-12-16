@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { AlertCircle, CheckCircle2, MessageCircle } from "lucide-react";
 import { submitContact, type ContactField, type ContactState } from "@/app/actions";
 import { site } from "@/content/site";
@@ -17,6 +17,8 @@ const initialState: ContactState = {
 const inputClass =
   "w-full rounded-lg border border-mist-200 bg-white px-4 py-3 text-sm text-ink-800 shadow-sm transition-colors placeholder:text-ink-500/60 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20";
 
+const FIELD_ORDER: ContactField[] = ["name", "company", "contact", "need", "message"];
+
 function FieldError({ field, errors }: { field: ContactField; errors: Partial<Record<ContactField, string>> }) {
   const message = errors[field];
   if (!message) return null;
@@ -31,14 +33,24 @@ export function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContact, initialState);
   const { form } = site.contact;
   const { errors, values } = state;
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (state.status !== "error") return;
+    const firstInvalid = FIELD_ORDER.find((field) => errors[field]);
+    if (!firstInvalid) return;
+    formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+  }, [state.status, errors]);
 
   return (
-    <form
-      key={state.status === "success" ? "sent" : "editing"}
-      action={formAction}
-      noValidate
-      className="space-y-5"
-    >
+    <>
+      <form
+        key={state.status === "success" ? "sent" : "editing"}
+        ref={formRef}
+        action={formAction}
+        noValidate
+        className="space-y-5"
+      >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-ink-800">
@@ -143,8 +155,9 @@ export function ContactForm() {
           {pending ? form.sendingLabel : form.submitLabel}
         </button>
       </div>
+      </form>
 
-      <div aria-live="polite" className="min-h-6">
+      <div role="status" aria-live="polite" className="mt-5 min-h-6">
         {state.status === "success" ? (
           <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
             <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
@@ -171,6 +184,6 @@ export function ContactForm() {
           </div>
         ) : null}
       </div>
-    </form>
+    </>
   );
 }

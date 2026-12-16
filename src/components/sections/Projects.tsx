@@ -7,7 +7,7 @@ export function Projects() {
   const { projects } = site;
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-20 bg-white py-20 md:py-28">
+    <section id="projects" aria-labelledby="projects-heading" tabIndex={-1} className="scroll-mt-20 bg-white py-20 md:py-28">
       <Container className="reveal">
         <SectionHeading
           id="projects-heading"
@@ -20,7 +20,7 @@ export function Projects() {
           {projects.items.map((project, index) => (
             <li
               key={`${project.title}-${index}`}
-              className="group overflow-hidden rounded-card border border-mist-200 bg-white shadow-soft transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift"
+              className="group overflow-hidden rounded-card border border-mist-200 bg-white shadow-soft transition-[transform,box-shadow,border-color] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift"
             >
               <div className="relative aspect-8/5 overflow-hidden bg-mist-100">
                 <Image
@@ -28,7 +28,7 @@ export function Projects() {
                   alt={project.imageAlt}
                   fill
                   sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 100vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
                 />
               </div>
               <div className="p-6">

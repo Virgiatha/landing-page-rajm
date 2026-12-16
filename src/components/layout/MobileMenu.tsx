@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import type { RefObject } from "react";
 import type { NavItem } from "@/content/site";
 import { cn } from "@/lib/cn";
 
@@ -11,48 +12,25 @@ type MobileMenuProps = {
   cta: NavItem;
   activeHref: string;
   onClose: () => void;
+  triggerRef: RefObject<HTMLButtonElement | null>;
 };
 
-export function MobileMenu({ id, open, items, cta, activeHref, onClose }: MobileMenuProps) {
-  const panelRef = useRef<HTMLDivElement>(null);
-
+export function MobileMenu({ id, open, items, cta, activeHref, onClose, triggerRef }: MobileMenuProps) {
   useEffect(() => {
     if (!open) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-        return;
-      }
-
-      if (event.key !== "Tab" || !panelRef.current) return;
-
-      const focusable = panelRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
-      if (focusable.length === 0) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+      if (event.key !== "Escape") return;
+      onClose();
+      triggerRef.current?.focus();
     };
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+  }, [open, onClose, triggerRef]);
 
   return (
-    <div
-      id={id}
-      ref={panelRef}
-      hidden={!open}
-      className="border-t border-mist-200 bg-white lg:hidden"
-    >
+    <div id={id} hidden={!open} className="border-t border-mist-200 bg-white lg:hidden">
       <nav aria-label="Mobile" className="mx-auto flex w-full max-w-[1200px] flex-col gap-1 px-5 py-4 sm:px-8">
         {items.map((item) => {
           const active = activeHref === item.href;

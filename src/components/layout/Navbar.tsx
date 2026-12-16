@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { site } from "@/content/site";
@@ -13,6 +13,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -68,7 +69,6 @@ export function Navbar() {
             alt={site.company.name}
             width={1130}
             height={310}
-            priority
             className="h-9 w-auto sm:h-11"
           />
         </a>
@@ -102,12 +102,13 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <a
             href={site.cta.href}
-            className="hidden min-h-11 items-center justify-center rounded-lg bg-accent-600 px-5 text-sm font-semibold text-white shadow-soft transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-accent-700 hover:shadow-lift sm:inline-flex"
+            className="hidden min-h-11 items-center justify-center rounded-lg bg-accent-600 px-5 text-sm font-semibold text-white shadow-soft transition-[background-color,transform,box-shadow] duration-200 hover:bg-accent-700 motion-safe:hover:-translate-y-0.5 hover:shadow-lift sm:inline-flex"
           >
             {site.cta.label}
           </a>
 
           <button
+            ref={menuButtonRef}
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -127,6 +128,7 @@ export function Navbar() {
         cta={site.cta}
         activeHref={navActiveHref}
         onClose={close}
+        triggerRef={menuButtonRef}
       />
     </header>
   );
