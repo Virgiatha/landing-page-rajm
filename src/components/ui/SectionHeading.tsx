@@ -1,54 +1,51 @@
+import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { LabelPill } from "./LabelPill";
 
 type SectionHeadingProps = {
   id?: string;
-  eyebrow?: string;
+  eyebrow: string;
+  icon: ReactNode;
   title: string;
+  highlight?: string;
   description?: string;
-  align?: "left" | "center";
-  tone?: "light" | "dark";
   className?: string;
 };
+
+function HeadingText({ title, highlight }: { title: string; highlight?: string }) {
+  if (!highlight || !title.includes(highlight)) return <>{title}</>;
+  const start = title.indexOf(highlight);
+  const before = title.slice(0, start);
+  const after = title.slice(start + highlight.length);
+  return (
+    <>
+      {before}
+      <span className="whitespace-nowrap text-primary">{highlight}</span>
+      {after}
+    </>
+  );
+}
 
 export function SectionHeading({
   id,
   eyebrow,
+  icon,
   title,
+  highlight,
   description,
-  align = "left",
-  tone = "light",
   className,
 }: SectionHeadingProps) {
-  const centered = align === "center";
-
   return (
-    <div className={cn("max-w-2xl", centered && "mx-auto text-center", className)}>
-      {eyebrow ? (
-        <p
-          className={cn(
-            "mb-3 text-xs font-semibold uppercase tracking-[0.18em]",
-            tone === "light" ? "text-brand-600" : "text-brand-100",
-          )}
-        >
-          {eyebrow}
-        </p>
-      ) : null}
+    <div className={cn("reveal mx-auto flex max-w-[760px] flex-col items-center text-center", className)}>
+      <LabelPill icon={icon}>{eyebrow}</LabelPill>
       <h2
         id={id}
-        className={cn(
-          "font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl",
-          tone === "light" ? "text-ink-900" : "text-white",
-        )}
+        className="mt-4 text-balance font-display text-headline font-medium text-on-surface"
       >
-        {title}
+        <HeadingText title={title} highlight={highlight} />
       </h2>
       {description ? (
-        <p
-          className={cn(
-            "mt-4 text-base leading-relaxed sm:text-lg",
-            tone === "light" ? "text-ink-500" : "text-brand-100/90",
-          )}
-        >
+        <p className="mt-4 max-w-[560px] text-pretty text-body-lg text-on-surface-variant">
           {description}
         </p>
       ) : null}

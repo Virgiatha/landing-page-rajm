@@ -33,7 +33,10 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <Navbar />
-      <main id="main" className="flex-1">
+      <main
+        id="main"
+        className="flex flex-1 flex-col gap-16 pb-14 md:gap-20 md:pb-[72px] lg:gap-24 lg:pb-20"
+      >
         <Hero />
         <About />
         <Services />

@@ -1,41 +1,50 @@
 import Image from "next/image";
+import { Map } from "lucide-react";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Card } from "@/components/ui/Card";
 
 export function Projects() {
   const { projects } = site;
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" tabIndex={-1} className="scroll-mt-20 bg-white py-20 md:py-28">
-      <Container className="reveal">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      tabIndex={-1}
+      className="scroll-mt-20 md:scroll-mt-24"
+    >
+      <Container>
         <SectionHeading
           id="projects-heading"
           eyebrow={projects.eyebrow}
+          icon={<Map className="h-3 w-3" strokeWidth={2.2} />}
           title={projects.heading}
+          highlight={projects.headingHighlight}
           description={projects.intro}
         />
 
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
+        <ul className="reveal mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {projects.items.map((project, index) => (
-            <li
-              key={`${project.title}-${index}`}
-              className="group overflow-hidden rounded-card border border-mist-200 bg-white shadow-soft transition-[transform,box-shadow,border-color] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift"
-            >
-              <div className="relative aspect-8/5 overflow-hidden bg-mist-100">
+            <Card as="li" key={`${project.title}-${index}`}>
+              <div className="overflow-hidden rounded-md border border-hairline">
                 <Image
                   src={project.image}
                   alt={project.imageAlt}
-                  fill
-                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 100vw"
-                  className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+                  width={800}
+                  height={500}
+                  sizes="(min-width: 1024px) 560px, (min-width: 768px) 45vw, 100vw"
+                  className="aspect-[8/5] h-auto w-full object-cover"
                 />
               </div>
-              <div className="p-6">
-                <h3 className="font-display text-lg font-bold text-ink-900">{project.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-500">{project.description}</p>
-              </div>
-            </li>
+              <h3 className="mt-5 text-balance font-display text-title font-medium text-on-surface">
+                {project.title}
+              </h3>
+              <p className="mt-2 text-pretty text-body text-on-surface-variant">
+                {project.description}
+              </p>
+            </Card>
           ))}
         </ul>
       </Container>

@@ -1,51 +1,97 @@
-import { CheckCircle2 } from "lucide-react";
+import {
+  Building2,
+  Check,
+  Clock,
+  Eye,
+  HeartHandshake,
+  History,
+  Scale,
+  ShieldCheck,
+  Target,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Card } from "@/components/ui/Card";
+import { IconTile } from "@/components/ui/IconTile";
+
+const valueIcons: Record<string, LucideIcon> = {
+  Keselamatan: ShieldCheck,
+  Integritas: Scale,
+  Ketepatan: Clock,
+  Kepedulian: HeartHandshake,
+};
 
 export function About() {
   const { about } = site;
 
   return (
-    <section id="about" aria-labelledby="about-heading" tabIndex={-1} className="scroll-mt-20 bg-white py-20 md:py-28">
-      <Container className="reveal">
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      tabIndex={-1}
+      className="scroll-mt-20 md:scroll-mt-24"
+    >
+      <Container>
         <SectionHeading
           id="about-heading"
           eyebrow={about.eyebrow}
+          icon={<Building2 className="h-3 w-3" strokeWidth={2.2} />}
           title={about.heading}
+          highlight={about.headingHighlight}
           description={about.intro}
         />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-          <div className="rounded-card border border-mist-200 bg-mist-50 p-8">
-            <h3 className="font-display text-xl font-bold text-ink-900">{about.historyHeading}</h3>
-            <ol className="mt-6 space-y-5 border-l border-brand-200 pl-5">
+        <div className="reveal mt-12 grid gap-6 lg:grid-cols-12">
+          <Card as="article" className="lg:col-span-5">
+            <IconTile>
+              <History aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
+            </IconTile>
+            <h3 className="mt-4 text-balance font-display text-title font-medium text-on-surface">
+              {about.historyHeading}
+            </h3>
+            <ol className="relative mt-6 space-y-6 border-l border-hairline-strong pl-5">
               {about.history.map((item) => (
                 <li key={`${item.year}-${item.event}`} className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-6.75 top-1.5 h-3 w-3 rounded-full border-2 border-white bg-brand-700"
+                    className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-pill border-2 border-primary bg-surface-card"
                   />
-                  <p className="text-sm font-semibold text-brand-700">{item.year}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-500">{item.event}</p>
+                  <p className="tabular text-label font-medium text-primary">{item.year}</p>
+                  <p className="mt-1 text-pretty text-body text-on-surface-variant">{item.event}</p>
                 </li>
               ))}
             </ol>
-          </div>
+          </Card>
 
-          <div className="grid gap-6">
-            <Card className="hover:translate-y-0">
-              <h3 className="font-display text-xl font-bold text-ink-900">{about.visionHeading}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-500">{about.vision}</p>
+          <div className="grid gap-6 md:grid-cols-2 lg:col-span-7">
+            <Card as="article">
+              <IconTile>
+                <Eye aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
+              </IconTile>
+              <h3 className="mt-4 text-balance font-display text-title font-medium text-on-surface">
+                {about.visionHeading}
+              </h3>
+              <p className="mt-3 text-pretty text-body text-on-surface-variant">{about.vision}</p>
             </Card>
-            <Card className="hover:translate-y-0">
-              <h3 className="font-display text-xl font-bold text-ink-900">{about.missionHeading}</h3>
-              <ul className="mt-3 space-y-2">
+
+            <Card as="article">
+              <IconTile>
+                <Target aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
+              </IconTile>
+              <h3 className="mt-4 text-balance font-display text-title font-medium text-on-surface">
+                {about.missionHeading}
+              </h3>
+              <ul className="mt-3 space-y-3">
                 {about.mission.map((item) => (
-                  <li key={item} className="flex gap-2 text-sm leading-relaxed text-ink-500">
-                    <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-                    {item}
+                  <li key={item} className="flex gap-2.5 text-pretty text-body text-on-surface-variant">
+                    <Check
+                      aria-hidden="true"
+                      className="mt-1 h-4 w-4 shrink-0 text-primary"
+                      strokeWidth={2}
+                    />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -53,15 +99,29 @@ export function About() {
           </div>
         </div>
 
-        <h3 className="mt-14 font-display text-xl font-bold text-ink-900">{about.valuesHeading}</h3>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {about.values.map((value) => (
-            <li key={value.title} className="rounded-xl border border-mist-200 bg-white p-5">
-              <h3 className="font-semibold text-ink-900">{value.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-500">{value.description}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="reveal mt-12">
+          <h3 className="text-balance text-center font-display text-title font-medium text-on-surface">
+            {about.valuesHeading}
+          </h3>
+          <ul className="mt-6 grid gap-6 md:grid-cols-2">
+            {about.values.map((value) => {
+              const Icon = valueIcons[value.title] ?? ShieldCheck;
+              return (
+                <Card as="li" key={value.title}>
+                  <IconTile>
+                    <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
+                  </IconTile>
+                  <h4 className="mt-4 font-display text-title-sm font-semibold text-on-surface">
+                    {value.title}
+                  </h4>
+                  <p className="mt-2 text-pretty text-body text-on-surface-variant">
+                    {value.description}
+                  </p>
+                </Card>
+              );
+            })}
+          </ul>
+        </div>
       </Container>
     </section>
   );

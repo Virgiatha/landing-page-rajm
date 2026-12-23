@@ -4,7 +4,7 @@ export type NavItem = {
 };
 
 export type Service = {
-  icon: "truck" | "route" | "users" ;
+  icon: "truck" | "route" | "users" | "wrench";
   title: string;
   description: string;
 };
@@ -45,17 +45,16 @@ export type SiteContent = {
     href: string;
   };
   hero: {
-    eyebrow: string;
     headline: string;
     description: string;
     primaryCta: NavItem;
     secondaryCta: NavItem;
-    highlights: string[];
     imageAlt: string;
   };
   about: {
     eyebrow: string;
     heading: string;
+    headingHighlight: string;
     intro: string;
     historyHeading: string;
     history: { year: string; event: string }[];
@@ -69,18 +68,21 @@ export type SiteContent = {
   services: {
     eyebrow: string;
     heading: string;
+    headingHighlight: string;
     intro: string;
     items: Service[];
   };
   projects: {
     eyebrow: string;
     heading: string;
+    headingHighlight: string;
     intro: string;
     items: Project[];
   };
   whyUs: {
     eyebrow: string;
     heading: string;
+    headingHighlight: string;
     intro: string;
     reasons: { icon: "shield" | "clock" | "heart" | "badge"; title: string; description: string }[];
     stats: { value: string; label: string }[];
@@ -89,6 +91,7 @@ export type SiteContent = {
   contact: {
     eyebrow: string;
     heading: string;
+    headingHighlight: string;
     intro: string;
     form: {
       nameLabel: string;
@@ -137,13 +140,11 @@ export const site: SiteContent = {
     href: "#contact",
   },
   hero: {
-    eyebrow: "PT Rian Anugrah Jaya Mandiri",
     headline: "Hauling Batu Bara yang Aman, Tepat Waktu, dan Andal",
     description:
-      "PT Rian Anugrah Jaya Mandiri (RAJM) adalah perusahaan jasa hauling pertambangan batu bara yang beroperasi dari Kabupaten Tanah Laut, Kalimantan Selatan. Kami mengutamakan keselamatan kerja dan ketepatan pengiriman di setiap ritase.",
+      "PT Rian Anugrah Jaya Mandiri (RAJM) menyediakan jasa hauling pertambangan batu bara dari Kabupaten Tanah Laut, Kalimantan Selatan, dengan fokus pada keselamatan kerja dan ketepatan ritase.",
     primaryCta: { label: "Explore Our Services", href: "#services" },
     secondaryCta: { label: "Contact Us", href: "#contact" },
-    highlights: ["Keselamatan kerja", "Ketepatan waktu", "Kesiapan unit"],
     imageAlt:
       "Area operasional tambang batu bara dengan jalan hauling dan lanskap perbukitan yang luas",
   },
@@ -151,14 +152,15 @@ export const site: SiteContent = {
   about: {
     eyebrow: "Tentang Kami",
     heading: "Mitra pengangkutan batu bara yang mengutamakan keselamatan dan keandalan",
+    headingHighlight: "keselamatan dan keandalan",
     intro:
       "PT Rian Anugrah Jaya Mandiri (RAJM) adalah Perseroan Terbatas yang bergerak di bidang jasa hauling (pengangkutan) pertambangan batu bara. Kantor kami berlokasi di Jl. Ahmad Yani, Kabupaten Tanah Laut, Kalimantan Selatan.",
     historyHeading: "Sejarah Singkat",
     history: [
       // TODO: konfirmasi dengan perusahaan
-      { year: "[ISI: tahun berdiri]", event: "[ISI: peristiwa awal perusahaan]" },
-      { year: "[ISI: tahun]", event: "[ISI: tonggak atau pencapaian]" },
-      { year: "[ISI: tahun]", event: "[ISI: tonggak atau pencapaian]" },
+      { year: "2018", event: "[ISI: peristiwa awal perusahaan]" },
+      { year: "2020", event: "[ISI: tonggak atau pencapaian]" },
+      { year: "2022", event: "[ISI: tonggak atau pencapaian]" },
     ],
     visionHeading: "Visi",
     vision:
@@ -183,8 +185,9 @@ export const site: SiteContent = {
   services: {
     eyebrow: "Layanan Kami",
     heading: "Solusi pengangkutan batu bara dari pit hingga tujuan",
+    headingHighlight: "pit hingga tujuan",
     intro:
-      "Draf layanan awal; mohon konfirmasi ruang lingkup yang tersedia kepada perusahaan.",
+      "Dukungan pengangkutan batu bara dari pit hingga tujuan, termasuk armada, operator, dan jalan hauling.",
     items: [
       // TODO: konfirmasi dengan perusahaan
       {
@@ -207,6 +210,7 @@ export const site: SiteContent = {
   projects: {
     eyebrow: "Proyek Kami",
     heading: "Proyek yang dapat kami kerjakan",
+    headingHighlight: "kami kerjakan",
     intro:
       "Data proyek dan foto asli belum tersedia; kartu di bawah adalah placeholder yang dapat diganti dari file konten.",
     items: [
@@ -228,6 +232,7 @@ export const site: SiteContent = {
   whyUs: {
     eyebrow: "Mengapa Memilih Kami",
     heading: "Kepercayaan yang dibangun dari kerja yang konsisten",
+    headingHighlight: "kerja yang konsisten",
     intro:
       "Kami menempatkan keselamatan, ketepatan, dan profesionalisme sebagai fondasi layanan hauling.",
     reasons: [
@@ -254,18 +259,19 @@ export const site: SiteContent = {
       },
     ],
     stats: [
-      { value: "17 UNIT", label: "Armada" },
-      { value: "1000 TON", label: "Tonase" },
-      { value: "8 TAHUN", label: "Pengalaman" },
+      // TODO: konfirmasi angka riil; blok statistik tidak ditampilkan selama masih placeholder.
+      { value: "18 Unit", label: "Armada" },
+      { value: "1000 T", label: "Tonase" },
+      { value: "8 Tahun", label: "Pengalaman" },
     ],
   },
   contactInfo: {
-    email: "[ISI: email perusahaan]",
-    phone: "[ISI: nomor telepon]",
-    whatsapp: "[ISI: nomor WhatsApp]",
+    email: "pt.rajm@gmail.com",
+    phone: "08123456789",
+    whatsapp: "08123456789",
     address: "Jl. Ahmad Yani, Kabupaten Tanah Laut, Kalimantan Selatan",
-    officeHours: "[ISI: jam kerja]",
-    mapsUrl: "[ISI: tautan Google Maps]",
+    officeHours: "08.00 - 17.00 WITA, Senin - Sabtu",
+    mapsUrl: "https://maps.app.goo.gl/2VGGc86M4KUjTtMd6",
     socials: [
       { label: "Instagram", href: "[ISI: tautan Instagram]", icon: "instagram" },
       { label: "Facebook", href: "[ISI: tautan Facebook]", icon: "facebook" },
@@ -274,6 +280,7 @@ export const site: SiteContent = {
   contact: {
     eyebrow: "Hubungi Kami",
     heading: "Siap membantu kebutuhan hauling batu bara Anda",
+    headingHighlight: "kebutuhan hauling",
     intro:
       "Kirimkan kebutuhan hauling Anda melalui formulir atau hubungi kami langsung di kontak berikut.",
     form: {
@@ -302,13 +309,13 @@ export const site: SiteContent = {
     copyright: "PT Rian Anugrah Jaya Mandiri. Hak cipta dilindungi.",
   },
   seo: {
-    title: "PT Rian Anugrah Jaya Mandiri — Jasa Hauling Batu Bara",
+    title: "PT Rian Anugrah Jaya Mandiri | Jasa Hauling Batu Bara",
     titleTemplate: "%s | RAJM",
     description:
       "PT Rian Anugrah Jaya Mandiri (RAJM) adalah perusahaan jasa hauling pertambangan batu bara di Kabupaten Tanah Laut, Kalimantan Selatan.",
     siteName: "PT Rian Anugrah Jaya Mandiri",
     locale: "id_ID",
-    url: "[ISI: URL website]",
+    url: "https://www.rajmandiri.com",
     keywords: ["hauling batu bara", "jasa hauling", "RAJM", "Tanah Laut", "Kalimantan Selatan"],
   },
 };

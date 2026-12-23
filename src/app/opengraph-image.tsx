@@ -16,18 +16,17 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "center",
           alignItems: "center",
-          background: "#ffffff",
+          background: "#FCFCFE",
           padding: 64,
         }}
       >
-        <div style={{ display: "flex", fontSize: 160, fontWeight: 800, letterSpacing: -4 }}>
-          <span style={{ color: "#0B2A9C" }}>RA</span>
-          <span style={{ color: "#C4081A" }}>JM</span>
+        <div style={{ display: "flex", fontSize: 160, fontWeight: 600, letterSpacing: -6, color: "#1257E3" }}>
+          RAJM
         </div>
-        <div style={{ marginTop: 16, fontSize: 42, fontWeight: 700, color: "#3A3A3A" }}>
+        <div style={{ marginTop: 16, fontSize: 42, fontWeight: 600, color: "#0B1220" }}>
           PT Rian Anugrah Jaya Mandiri
         </div>
-        <div style={{ marginTop: 10, fontSize: 28, color: "#5b6472" }}>
+        <div style={{ marginTop: 10, fontSize: 28, color: "#5A6475" }}>
           Jasa Hauling Pertambangan Batu Bara
         </div>
       </div>

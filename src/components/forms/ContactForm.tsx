@@ -1,11 +1,10 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { AlertCircle, CheckCircle2, MessageCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown, MessageCircle } from "lucide-react";
 import { submitContact, type ContactField, type ContactState } from "@/app/actions";
 import { site } from "@/content/site";
-import { cn } from "@/lib/cn";
-import { buttonVariants } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 
 const initialState: ContactState = {
   status: "idle",
@@ -14,17 +13,28 @@ const initialState: ContactState = {
   values: { name: "", company: "", contact: "", need: "", message: "" },
 };
 
-const inputClass =
-  "w-full rounded-lg border border-mist-200 bg-white px-4 py-3 text-sm text-ink-800 shadow-sm transition-colors placeholder:text-ink-500/60 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20";
-
 const FIELD_ORDER: ContactField[] = ["name", "company", "contact", "need", "message"];
+const labelClass = "mb-2 block text-label font-medium text-on-surface";
+const requiredMark = (
+  <span aria-hidden="true" className="text-error">
+    {" "}
+    *
+  </span>
+);
 
-function FieldError({ field, errors }: { field: ContactField; errors: Partial<Record<ContactField, string>> }) {
+function FieldError({
+  field,
+  errors,
+}: {
+  field: ContactField;
+  errors: Partial<Record<ContactField, string>>;
+}) {
   const message = errors[field];
   if (!message) return null;
   return (
-    <p id={`${field}-error`} className="mt-1.5 text-xs font-medium text-accent-600">
-      {message}
+    <p id={`${field}-error`} className="mt-1.5 flex items-start gap-1.5 text-caption text-error">
+      <AlertCircle aria-hidden="true" className="mt-px h-4 w-4 shrink-0" strokeWidth={1.75} />
+      <span>{message}</span>
     </p>
   );
 }
@@ -36,11 +46,16 @@ export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (state.status !== "error") return;
-    const firstInvalid = FIELD_ORDER.find((field) => errors[field]);
-    if (!firstInvalid) return;
-    formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
-  }, [state.status, errors]);
+    if (state.status === "error") {
+      const firstInvalid = FIELD_ORDER.find((field) => errors[field]);
+      if (!firstInvalid) return;
+      formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+      return;
+    }
+    if (state.status === "success") {
+      formRef.current?.reset();
+    }
+  }, [state, errors]);
 
   return (
     <>
@@ -49,12 +64,13 @@ export function ContactForm() {
         ref={formRef}
         action={formAction}
         noValidate
-        className="space-y-5"
+        aria-busy={pending}
+        className="mx-auto w-full max-w-[440px] space-y-4"
       >
-      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-ink-800">
-            {form.nameLabel} <span className="text-accent-600">*</span>
+          <label htmlFor="name" className={labelClass}>
+            {form.nameLabel}
+            {requiredMark}
           </label>
           <input
             id="name"
@@ -65,13 +81,13 @@ export function ContactForm() {
             defaultValue={values.name}
             aria-invalid={errors.name ? true : undefined}
             aria-describedby={errors.name ? "name-error" : undefined}
-            className={cn(inputClass, errors.name && "border-accent-600")}
+            className="field"
           />
           <FieldError field="name" errors={errors} />
         </div>
 
         <div>
-          <label htmlFor="company" className="mb-1.5 block text-sm font-medium text-ink-800">
+          <label htmlFor="company" className={labelClass}>
             {form.companyLabel}
           </label>
           <input
@@ -82,85 +98,92 @@ export function ContactForm() {
             defaultValue={values.company}
             aria-invalid={errors.company ? true : undefined}
             aria-describedby={errors.company ? "company-error" : undefined}
-            className={cn(inputClass, errors.company && "border-accent-600")}
+            className="field"
           />
           <FieldError field="company" errors={errors} />
         </div>
-      </div>
 
-      <div>
-        <label htmlFor="contact-detail" className="mb-1.5 block text-sm font-medium text-ink-800">
-          {form.contactLabel} <span className="text-accent-600">*</span>
-        </label>
-        <input
-          id="contact-detail"
-          name="contact"
-          type="text"
-          autoComplete="email"
-          required
-          defaultValue={values.contact}
-          aria-invalid={errors.contact ? true : undefined}
-          aria-describedby={errors.contact ? "contact-error" : undefined}
-          className={cn(inputClass, errors.contact && "border-accent-600")}
-        />
-        <FieldError field="contact" errors={errors} />
-      </div>
+        <div>
+          <label htmlFor="contact-detail" className={labelClass}>
+            {form.contactLabel}
+            {requiredMark}
+          </label>
+          <input
+            id="contact-detail"
+            name="contact"
+            type="text"
+            autoComplete="email"
+            required
+            defaultValue={values.contact}
+            aria-invalid={errors.contact ? true : undefined}
+            aria-describedby={errors.contact ? "contact-error" : undefined}
+            className="field"
+          />
+          <FieldError field="contact" errors={errors} />
+        </div>
 
-      <div>
-        <label htmlFor="need" className="mb-1.5 block text-sm font-medium text-ink-800">
-          {form.needLabel} <span className="text-accent-600">*</span>
-        </label>
-        <select
-          id="need"
-          name="need"
-          required
-          defaultValue={values.need}
-          aria-invalid={errors.need ? true : undefined}
-          aria-describedby={errors.need ? "need-error" : undefined}
-          className={cn(inputClass, errors.need && "border-accent-600")}
-        >
-          {form.needOptions.map((option) => (
-            <option key={option.value} value={option.value} disabled={option.value === ""}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-        <FieldError field="need" errors={errors} />
-      </div>
+        <div>
+          <label htmlFor="need" className={labelClass}>
+            {form.needLabel}
+            {requiredMark}
+          </label>
+          <div className="relative">
+            <select
+              id="need"
+              name="need"
+              required
+              defaultValue={values.need}
+              aria-invalid={errors.need ? true : undefined}
+              aria-describedby={errors.need ? "need-error" : undefined}
+              className="field"
+            >
+              {form.needOptions.map((option) => (
+                <option key={option.value} value={option.value} disabled={option.value === ""}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-on-surface-variant"
+              strokeWidth={1.5}
+            />
+          </div>
+          <FieldError field="need" errors={errors} />
+        </div>
 
-      <div>
-        <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-ink-800">
-          {form.messageLabel} <span className="text-accent-600">*</span>
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows={5}
-          required
-          defaultValue={values.message}
-          aria-invalid={errors.message ? true : undefined}
-          aria-describedby={errors.message ? "message-error" : undefined}
-          className={cn(inputClass, "resize-y", errors.message && "border-accent-600")}
-        />
-        <FieldError field="message" errors={errors} />
-      </div>
+        <div>
+          <label htmlFor="message" className={labelClass}>
+            {form.messageLabel}
+            {requiredMark}
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows={5}
+            required
+            defaultValue={values.message}
+            aria-invalid={errors.message ? true : undefined}
+            aria-describedby={errors.message ? "message-error" : undefined}
+            className="field"
+          />
+          <FieldError field="message" errors={errors} />
+        </div>
 
-      <div className="hidden" aria-hidden="true">
-        <label htmlFor="website">Website</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="website">Website</label>
+          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
 
-      <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={pending} className={buttonVariants({ size: "lg" })}>
+        <Button type="submit" variant="primary" tone="light" disabled={pending} className="mt-2 w-full">
           {pending ? form.sendingLabel : form.submitLabel}
-        </button>
-      </div>
+        </Button>
       </form>
 
-      <div role="status" aria-live="polite" className="mt-5 min-h-6">
-        {state.status === "success" ? (
-          <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-            <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+      <div role="status" aria-live="polite" className="mx-auto mt-4 w-full max-w-[440px]">
+        {!pending && state.status === "success" ? (
+          <div className="flex items-start gap-2.5 rounded-md bg-success-container p-4 text-body text-success">
+            <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.75} />
             <div>
               <p>{state.message}</p>
               {state.whatsappUrl ? (
@@ -168,18 +191,18 @@ export function ContactForm() {
                   href={state.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800"
+                  className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-pill border border-success/30 bg-surface-card px-4 text-button font-medium text-success transition-colors duration-160 ease-system hover:bg-success-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <MessageCircle aria-hidden="true" className="h-4 w-4" />
-                  Lanjutkan via WhatsApp
+                  <MessageCircle aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                  <span>Lanjutkan via WhatsApp</span>
                 </a>
               ) : null}
             </div>
           </div>
         ) : null}
-        {state.status === "error" ? (
-          <div className="flex items-start gap-2 rounded-lg border border-accent-600/20 bg-accent-600/5 p-4 text-sm text-accent-700">
-            <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+        {!pending && state.status === "error" ? (
+          <div className="flex items-start gap-2.5 rounded-md bg-error-container p-4 text-body text-error">
+            <AlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.75} />
             <p>{state.message}</p>
           </div>
         ) : null}

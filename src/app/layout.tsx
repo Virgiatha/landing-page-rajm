@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
+import { Figtree, Inter } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 
-const display = Montserrat({
-  variable: "--font-display",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
   display: "swap",
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600"],
 });
 
-const body = Plus_Jakarta_Sans({
-  variable: "--font-body",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "600"],
 });
 
 // TODO: isi site.seo.url dengan domain produksi; fallback ini hanya agar metadata valid.
@@ -50,19 +51,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B2A9C",
+  themeColor: "#FCFCFE",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${display.variable} ${body.variable} h-full`}>
-      <body className="flex min-h-full flex-col bg-white text-ink-700">
+    <html lang="id" className={`${figtree.variable} ${inter.variable} h-full`}>
+      <body className="flex min-h-full flex-col bg-surface font-sans text-body text-on-surface antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-brand-700 focus:shadow-lift"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-pill focus:bg-surface-card focus:px-5 focus:text-button focus:text-on-surface focus:shadow-float focus:outline-2 focus:outline-offset-2 focus:outline-primary"
         >
-          Skip to content
+          Skip to Content
         </a>
         {children}
       </body>
